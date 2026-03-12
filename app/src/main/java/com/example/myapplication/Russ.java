@@ -3,6 +3,7 @@ package com.example.myapplication;
 
 
 import android.content.Intent;
+import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
@@ -15,6 +16,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class Russ extends AppCompatActivity {
 
+    MediaPlayer musica;
     int[] imagens = {
             R.drawable.rus1,
             R.drawable.rus2,
@@ -35,6 +37,12 @@ public class Russ extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+
+
+        musica = MediaPlayer.create(this, R.raw.arab);
+        musica.setLooping(true); // repetir música
+        musica.start();
     }
     int count = 0;
     public void alterarimagem(View view){
@@ -54,4 +62,14 @@ public class Russ extends AppCompatActivity {
         Intent intent = new Intent(this, menu.class);
         startActivity(intent);
     }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+
+        if (musica != null) {
+            musica.pause();
+        }
+    }
+
 }

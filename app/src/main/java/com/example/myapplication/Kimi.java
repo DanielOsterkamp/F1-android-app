@@ -3,6 +3,7 @@ package com.example.myapplication;
 
 
 import android.content.Intent;
+import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
@@ -15,6 +16,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class Kimi extends AppCompatActivity {
 
+    MediaPlayer musica;
     int[] imagens = {
             R.drawable.kimi1,
             R.drawable.kimi2
@@ -24,6 +26,14 @@ public class Kimi extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+
+
+        musica = MediaPlayer.create(this, R.raw.arab);
+        musica.setLooping(true); // repetir música
+        musica.start();
+
+
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_kimi);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
@@ -50,4 +60,14 @@ public class Kimi extends AppCompatActivity {
         Intent intent = new Intent(this, menu.class);
         startActivity(intent);
     }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+
+        if (musica != null) {
+            musica.pause();
+        }
+    }
+
 }
