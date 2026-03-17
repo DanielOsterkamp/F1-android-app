@@ -40,4 +40,14 @@ public class menu extends AppCompatActivity {
         Intent intent = new Intent(this, Kimi.class);
         startActivity(intent);
     }
+
+    public void toSim(View view){
+        Intent intent = new Intent(this, Simulador.class);
+        startActivity(intent);
+    }
+
+    public void toGrid(View view){
+        Intent intent = new Intent(this, Grid.class);
+        startActivity(intent);
+    }
 }
