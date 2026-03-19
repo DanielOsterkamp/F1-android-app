@@ -59,8 +59,7 @@ public class Russ extends AppCompatActivity {
     }
 
     public void toMenu(View view){
-        Intent intent = new Intent(this, menu.class);
-        startActivity(intent);
+        finish();
     }
 
     @Override

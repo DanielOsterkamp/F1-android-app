@@ -35,8 +35,7 @@ public class Simulador extends AppCompatActivity {
 
     int velocidade = 0;
     public void toMenu(View view){
-        Intent intent = new Intent(this, menu.class);
-        startActivity(intent);
+        finish();
     }
     public void acelerar(View view){
         if (velocidade < 370)
